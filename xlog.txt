@@ -1,0 +1,1887 @@
+                                                                                
+╭─── Claude Code v2.1.12 ──────────────────────────────────────────────────────╮
+│                                                    │ Tips for getting        │
+│                Welcome back Hecate!                │ started                 │
+│                                                    │ Run /init to create a … │
+│                      ▗ ▗   ▖ ▖                     │ ─────────────────────── │
+│                                                    │ Recent activity         │
+│                        ▘▘ ▝▝                       │ No recent activity      │
+│                                                    │                         │
+│ Opus 4.5 · Claude Pro · hecate.pheya@icloud.com's  │                         │
+│ Organization                                       │                         │
+│                ~/IdeaProjects/3apps                │                         │
+╰──────────────────────────────────────────────────────────────────────────────╯
+                                                                                
+❯ 3 apps:                                                                       
+                                                                                
+  Build 3 apps in java for android, iOS, win, Debian, Mac deployment >>         
+  Get-my-stuff,Get-my-groceries,Open-now                                        
+                                                                                
+  Get-my-stuff:                                                                 
+  Build ai agent app for willhaben.at, it should find the specific stuff        
+  one is searching for and not random assessor. Implement other locations       
+  including amazon geizhals.at, idealo.at, refurbished:                         
+  https://www.amazon.com/Certified-Refurbished/b?node=12653393011               
+  https://www.refurbed.de/ https://www.refurbed.at/ https://www.ebay.at/        
+                                                                                
+  Get-my-groceries                                                              
+  Build the same app for Austrian grocery shops.: want to type in potatoes      
+  and find all potatoes in a list were to buy them, be able to check what       
+  is the cheapest below 5kg per kg and so forth.                                
+                                                                                
+  It should be two android - iOS apps                                           
+                                                                                
+  Open-now                                                                      
+  Open now app for Austria which is checking what around you is open and        
+  you can also filter for groceries, hardware stores, fast food, tobacco        
+  stores, etc…check on google apple and their store pages for information       
+                                                                                
+⏺ This is a substantial project - building 3 cross-platform apps with AI agent  
+  capabilities. Let me explore the current project state and then design an     
+  architecture.                                                                 
+                                                                                
+⏺ Bash(ls -la /Users/qwitch13/IdeaProjects/3apps)                               
+  ⎿  total 0                                                                    
+     drwxr-xr-x   2 qwitch13  staff    64 Jan 20 22:58 .                        
+     drwxr-xr-x@ 72 qwitch13  staff  2304 Jan 20 22:58 ..                       
+                                                                                
+⏺ The directory is empty - this is a greenfield project. Before I create a      
+  detailed implementation plan, I have some important technical questions that  
+  will significantly impact the architecture.                                   
+                                                                                
+⏺ User answered Claude's questions:                                             
+  ⎿  · For cross-platform Java development, would you accept Kotlin             
+     (JVM-compatible, modern Android standard) or strictly Java only? →         
+     Kotlin Multiplatform (Recommended)                                         
+     · What AI capabilities should 'AI agent' include for Get-my-stuff? →       
+     All of the above                                                           
+     · Should the apps work offline or require constant internet connection?    
+      → Online only (Recommended)                                               
+     · Do you have or want a backend server, or should apps work client-side    
+      only? → Centralized backend (Recommended)                                 
+                                                                                
+⏺ Excellent choices. Now let me create a comprehensive implementation plan based
+   on your requirements.                                                        
+                                                                                
+⏺ Updated plan                                                                  
+  ⎿  Wrote 285 lines to ../../.claude/plans/eager-doodling-shamir.md            
+      1 # 3 Apps Project Plan                                                   
+      2 ## Overview                                                             
+      3 Build 3 cross-platform apps (Android, iOS, Windows, Debian, Mac)        
+        using **Kotlin Multiplatform** with a **centralized backend**.          
+      4 ### Apps                                                                
+      5 1. **Get-my-stuff** - AI-powered product finder across Austrian/E       
+        U marketplaces                                                          
+      6 2. **Get-my-groceries** - Austrian grocery price comparison             
+      7 3. **Open-now** - Location-based business hours finder for Austri       
+        a                                                                       
+     … +275 lines (ctrl+o to expand)                                            
+                                                                                
+⏺ I've created a comprehensive plan. A few more questions to finalize the       
+  approach:                                                                     
+                                                                                
+⏺ User answered Claude's questions:                                             
+  ⎿  · Which AI/LLM provider should power the conversational agent and smart    
+      search? → perplexity for primary and gemini as fallback                   
+     · Which app should we build first as the MVP? → Get-my-stuff first         
+     (Recommended)                                                              
+     · Where do you want to host the backend server? → Decide later             
+                                                                                
+⏺ Good choices. Let me update the plan with Perplexity/Gemini AI integration and
+   the priority order.                                                          
+                                                                                
+⏺ Updated plan                                                                  
+  ⎿  /plan to preview                                                           
+      246  | DI | Koin |                                                        
+      247  | Async | Kotlin Coroutines + Flow |                                 
+      248  | Scraping | Ktor + Jsoup |                                          
+      249 -| AI/LLM | OpenAI API / Anthropic Claude API |                       
+      249 +| AI/LLM | Perplexity API (primary) + Google Gemini (fallback)       
+          + |                                                                   
+      250  | Maps | Google Maps SDK, Apple MapKit |                             
+      251  | Auth | JWT + OAuth2 |                                              
+      252  | Push | Firebase (Android), APNs (iOS) |                            
+                                                                                
+⏺ Updated plan                                                                  
+  ⎿  /plan to preview                                                           
+      187                                                                       
+      188  ---                                                                  
+      189                                                                       
+      190 +## Build Priority                                                    
+      191 +1. **Get-my-stuff** (First) - Most complex, validates architec       
+          +ture                                                                 
+      192 +2. **Get-my-groceries** (Second) - Reuses patterns from app 1        
+      193 +3. **Open-now** (Third) - Simpler, uses standard APIs                
+      194 +                                                                     
+      195 +---                                                                  
+      196 +                                                                     
+      197  ## Implementation Phases                                             
+      198                                                                       
+      199  ### Phase 1: Foundation (Backend + Shared Module)                    
+                                                                                
+⏺ Updated plan                                                                  
+  ⎿  /plan to preview                                                           
+      111  4. **Conversational Agent**: Chat interface for complex querie       
+           s                                                                    
+      112  5. **Deal Alerts**: Push notifications for price drops               
+      113                                                                       
+      114 +### AI Integration (Perplexity + Gemini)                             
+      115 +```kotlin                                                            
+      116 +// Primary: Perplexity API for search-augmented responses            
+      117 +// Fallback: Google Gemini for reliability                           
+      118 +class AIService(                                                     
+      119 +    private val perplexityClient: PerplexityClient,                  
+      120 +    private val geminiClient: GeminiClient                           
+      121 +) {                                                                  
+      122 +    suspend fun processQuery(query: String): AIResponse {            
+      123 +        return try {                                                 
+      124 +            perplexityClient.chat(query) // Real-time web sear       
+          +ch capability                                                        
+      125 +        } catch (e: Exception) {                                     
+      126 +            geminiClient.generate(query) // Fallback                 
+      127 +        }                                                            
+      128 +    }                                                                
+      129 +}                                                                    
+      130 +```                                                                  
+      131 +                                                                     
+      132  ### Key Screens                                                      
+      133  - Home (search + recent)                                             
+      134  - Search Results (unified list from all sources)                     
+                                                                                
+⏺ Reading Plan(~/.claude/plans/eager-doodling-shamir.md)                        
+  ⎿  Read 310 lines                                                             
+                                                                                
+⏺ Let me fix one inconsistency in the phases section.                           
+                                                                                
+⏺ Updated plan                                                                  
+  ⎿  /plan to preview                                                           
+      231  - [ ] Desktop builds (Win/Mac/Linux)                                 
+      232                                                                       
+      233  ### Phase 3: AI Integration                                          
+      234 -- [ ] Integrate LLM (OpenAI/Anthropic API)                           
+      234 +- [ ] Integrate Perplexity API (primary) + Gemini (fallback)         
+      235  - [ ] Natural language query processing                              
+      236  - [ ] Conversational agent interface                                 
+      237  - [ ] Price prediction model (basic)                                 
+                                                                                
+⏺ The plan is complete. Here's a summary:                                       
+                                                                                
+  Architecture: Kotlin Multiplatform with Compose UI for all platforms + Ktor   
+  backend                                                                       
+                                                                                
+  3 Apps:                                                                       
+  1. Get-my-stuff (first) - AI product finder across willhaben, Amazon,         
+  geizhals, idealo, refurbed, eBay                                              
+  2. Get-my-groceries - Austrian grocery price comparison (Billa, Spar, Hofer,  
+  Lidl, etc.)                                                                   
+  3. Open-now - Location-based "what's open" finder                             
+                                                                                
+  AI: Perplexity (primary) + Gemini (fallback) for natural language search and  
+  conversational agent                                                          
+                                                                                
+  Key Technologies: Kotlin 2.0, Ktor, PostgreSQL, Redis, Compose Multiplatform, 
+  Koin                                                                          
+  ⎿  Tool use rejected with user message: write down complete plan and wait for 
+     implementation on my go                                                    
+                                                                                
+⏺ Let me expand the plan with complete implementation details.                  
+                                                                                
+⏺ Updated plan                                                                  
+  ⎿  /plan to preview                                                           
+      1 -# 3 Apps Project Plan                                                  
+      1 +# 3 Apps Project - Complete Implementation Plan                        
+      2                                                                         
+      3  ## Overview                                                            
+      4  Build 3 cross-platform apps (Android, iOS, Windows, Debian, Mac)       
+          using **Kotlin Multiplatform** with a **centralized backend**.        
+     ...                                                                        
+       8  2. **Get-my-groceries** - Austrian grocery price comparison           
+       9  3. **Open-now** - Location-based business hours finder for Aust       
+          ria                                                                   
+      10                                                                        
+      11 +### Key Decisions                                                     
+      12 +- **Language**: Kotlin Multiplatform (KMP)                            
+      13 +- **AI Provider**: Perplexity (primary) + Google Gemini (fallba       
+         +ck)                                                                   
+      14 +- **Architecture**: Centralized backend with REST API                 
+      15 +- **UI Framework**: Compose Multiplatform                             
+      16 +- **Build Priority**: Get-my-stuff → Get-my-groceries → Open-no       
+         +w                                                                     
+      17 +                                                                      
+      18  ---                                                                   
+      19                                                                        
+      13 -## Architecture                                                       
+      20 +## System Architecture                                                
+      21                                                                        
+      22  ```                                                                   
+      23  ┌──────────────────────────────────────────────────────────────       
+          ───┐                                                                  
+     ...                                                                        
+        51                                                                      
+        52  ---                                                                 
+        53                                                                      
+        47 -## Project Structure                                                
+        54 +## Complete Project Structure                                       
+        55                                                                      
+        56  ```                                                                 
+        57  3apps/                                                              
+        51 -├── backend/                    # Ktor backend server               
+        52 -│   ├── src/main/kotlin/                                            
+        53 -│   │   ├── Application.kt                                          
+        54 -│   │   ├── routes/                                                 
+        55 -│   │   ├── services/                                               
+        56 -│   │   │   ├── scraping/       # Web scrapers                      
+        57 -│   │   │   ├── ai/             # LLM integration                   
+        58 -│   │   │   └── notifications/                                      
+        59 -│   │   └── models/                                                 
+        60 -│   └── build.gradle.kts                                            
+        58 +├── gradle/                                                         
+        59 +│   └── wrapper/                                                    
+        60 +│       ├── gradle-wrapper.jar                                      
+        61 +│       └── gradle-wrapper.properties                               
+        62 +├── gradlew                                                         
+        63 +├── gradlew.bat                                                     
+        64 +├── settings.gradle.kts                                             
+        65 +├── build.gradle.kts                                                
+        66 +├── gradle.properties                                               
+        67  │                                                                   
+        62 -├── shared/                     # Kotlin Multiplatform shared       
+           - code                                                               
+        68 +├── backend/                                                        
+        69 +│   ├── build.gradle.kts                                            
+        70  │   ├── src/                                                        
+        64 -│   │   ├── commonMain/         # Shared business logic             
+        65 -│   │   ├── androidMain/                                            
+        66 -│   │   ├── iosMain/                                                
+        67 -│   │   └── desktopMain/                                            
+        68 -│   └── build.gradle.kts                                            
+        71 +│   │   └── main/                                                   
+        72 +│   │       ├── kotlin/                                             
+        73 +│   │       │   └── com/threeapps/backend/                          
+        74 +│   │       │       ├── Application.kt                              
+        75 +│   │       │       ├── config/                                     
+        76 +│   │       │       │   ├── DatabaseConfig.kt                       
+        77 +│   │       │       │   ├── RedisConfig.kt                          
+        78 +│   │       │       │   └── SecurityConfig.kt                       
+        79 +│   │       │       ├── routes/                                     
+        80 +│   │       │       │   ├── AuthRoutes.kt                           
+        81 +│   │       │       │   ├── ProductRoutes.kt                        
+        82 +│   │       │       │   ├── GroceryRoutes.kt                        
+        83 +│   │       │       │   ├── LocationRoutes.kt                       
+        84 +│   │       │       │   └── AIRoutes.kt                             
+        85 +│   │       │       ├── services/                                   
+        86 +│   │       │       │   ├── scraping/                               
+        87 +│   │       │       │   │   ├── ScrapingService.kt                  
+        88 +│   │       │       │   │   ├── WillhabenScraper.kt                 
+        89 +│   │       │       │   │   ├── GeizhalsScaper.kt                   
+        90 +│   │       │       │   │   ├── IdealoScraper.kt                    
+        91 +│   │       │       │   │   ├── RefurbedScraper.kt                  
+        92 +│   │       │       │   │   ├── BillaScraper.kt                     
+        93 +│   │       │       │   │   ├── SparScraper.kt                      
+        94 +│   │       │       │   │   ├── HoferScraper.kt                     
+        95 +│   │       │       │   │   └── LidlScraper.kt                      
+        96 +│   │       │       │   ├── api/                                    
+        97 +│   │       │       │   │   ├── AmazonApiService.kt                 
+        98 +│   │       │       │   │   ├── EbayApiService.kt                   
+        99 +│   │       │       │   │   └── GooglePlacesService.kt              
+       100 +│   │       │       │   ├── ai/                                     
+       101 +│   │       │       │   │   ├── AIService.kt                        
+       102 +│   │       │       │   │   ├── PerplexityClient.kt                 
+       103 +│   │       │       │   │   ├── GeminiClient.kt                     
+       104 +│   │       │       │   │   ├── QueryProcessor.kt                   
+       105 +│   │       │       │   │   └── PricePredictionService.kt           
+       106 +│   │       │       │   └── notifications/                          
+       107 +│   │       │       │       ├── NotificationService.kt              
+       108 +│   │       │       │       ├── FirebaseService.kt                  
+       109 +│   │       │       │       └── APNsService.kt                      
+       110 +│   │       │       ├── models/                                     
+       111 +│   │       │       │   ├── User.kt                                 
+       112 +│   │       │       │   ├── Product.kt                              
+       113 +│   │       │       │   ├── GroceryItem.kt                          
+       114 +│   │       │       │   ├── Location.kt                             
+       115 +│   │       │       │   ├── PriceHistory.kt                         
+       116 +│   │       │       │   └── SearchQuery.kt                          
+       117 +│   │       │       ├── repositories/                               
+       118 +│   │       │       │   ├── UserRepository.kt                       
+       119 +│   │       │       │   ├── ProductRepository.kt                    
+       120 +│   │       │       │   ├── GroceryRepository.kt                    
+       121 +│   │       │       │   └── LocationRepository.kt                   
+       122 +│   │       │       └── utils/                                      
+       123 +│   │       │           ├── JwtUtils.kt                             
+       124 +│   │       │           └── Extensions.kt                           
+       125 +│   │       └── resources/                                          
+       126 +│   │           ├── application.conf                                
+       127 +│   │           ├── logback.xml                                     
+       128 +│   │           └── db/                                             
+       129 +│   │               └── migration/                                  
+       130 +│   │                   ├── V1__create_users_table.sql              
+       131 +│   │                   ├── V2__create_products_table.sql           
+       132 +│   │                   ├── V3__create_groceries_table.sql          
+       133 +│   │                   └── V4__create_locations_table.sql          
+       134 +│   └── Dockerfile                                                  
+       135  │                                                                   
+        70 -├── app-getmystuff/             # Get-my-stuff app                  
+        71 -│   ├── android/                                                    
+        72 -│   ├── ios/                                                        
+        73 -│   ├── desktop/                                                    
+        74 -│   └── composeApp/             # Shared Compose UI                 
+       136 +├── shared/                                                         
+       137 +│   ├── build.gradle.kts                                            
+       138 +│   └── src/                                                        
+       139 +│       ├── commonMain/                                             
+       140 +│       │   └── kotlin/                                             
+       141 +│       │       └── com/threeapps/shared/                           
+       142 +│       │           ├── models/                                     
+       143 +│       │           │   ├── Product.kt                              
+       144 +│       │           │   ├── GroceryItem.kt                          
+       145 +│       │           │   ├── Location.kt                             
+       146 +│       │           │   ├── User.kt                                 
+       147 +│       │           │   ├── SearchResult.kt                         
+       148 +│       │           │   └── APIResponse.kt                          
+       149 +│       │           ├── network/                                    
+       150 +│       │           │   ├── ApiClient.kt                            
+       151 +│       │           │   ├── ProductApi.kt                           
+       152 +│       │           │   ├── GroceryApi.kt                           
+       153 +│       │           │   ├── LocationApi.kt                          
+       154 +│       │           │   └── AuthApi.kt                              
+       155 +│       │           ├── repositories/                               
+       156 +│       │           │   ├── ProductRepository.kt                    
+       157 +│       │           │   ├── GroceryRepository.kt                    
+       158 +│       │           │   ├── LocationRepository.kt                   
+       159 +│       │           │   └── UserRepository.kt                       
+       160 +│       │           ├── usecases/                                   
+       161 +│       │           │   ├── SearchProductsUseCase.kt                
+       162 +│       │           │   ├── SearchGroceriesUseCase.kt               
+       163 +│       │           │   ├── FindOpenPlacesUseCase.kt                
+       164 +│       │           │   ├── GetPriceHistoryUseCase.kt               
+       165 +│       │           │   └── ChatWithAIUseCase.kt                    
+       166 +│       │           └── utils/                                      
+       167 +│       │               ├── DateTimeUtils.kt                        
+       168 +│       │               ├── CurrencyUtils.kt                        
+       169 +│       │               └── LocationUtils.kt                        
+       170 +│       ├── androidMain/                                            
+       171 +│       │   └── kotlin/                                             
+       172 +│       │       └── com/threeapps/shared/                           
+       173 +│       │           └── Platform.android.kt                         
+       174 +│       ├── iosMain/                                                
+       175 +│       │   └── kotlin/                                             
+       176 +│       │       └── com/threeapps/shared/                           
+       177 +│       │           └── Platform.ios.kt                             
+       178 +│       └── desktopMain/                                            
+       179 +│           └── kotlin/                                             
+       180 +│               └── com/threeapps/shared/                           
+       181 +│                   └── Platform.desktop.kt                         
+       182  │                                                                   
+        76 -├── app-groceries/              # Get-my-groceries app              
+        77 -│   ├── android/                                                    
+        78 -│   ├── ios/                                                        
+        79 -│   ├── desktop/                                                    
+        80 -│   └── composeApp/                                                 
+       183 +├── app-getmystuff/                                                 
+       184 +│   ├── build.gradle.kts                                            
+       185 +│   ├── composeApp/                                                 
+       186 +│   │   ├── build.gradle.kts                                        
+       187 +│   │   └── src/                                                    
+       188 +│   │       ├── commonMain/                                         
+       189 +│   │       │   └── kotlin/                                         
+       190 +│   │       │       └── com/threeapps/getmystuff/                   
+       191 +│   │       │           ├── App.kt                                  
+       192 +│   │       │           ├── navigation/                             
+       193 +│   │       │           │   └── NavGraph.kt                         
+       194 +│   │       │           ├── screens/                                
+       195 +│   │       │           │   ├── HomeScreen.kt                       
+       196 +│   │       │           │   ├── SearchResultsScreen.kt              
+       197 +│   │       │           │   ├── ProductDetailScreen.kt              
+       198 +│   │       │           │   ├── ChatScreen.kt                       
+       199 +│   │       │           │   ├── WatchlistScreen.kt                  
+       200 +│   │       │           │   └── SettingsScreen.kt                   
+       201 +│   │       │           ├── components/                             
+       202 +│   │       │           │   ├── SearchBar.kt                        
+       203 +│   │       │           │   ├── ProductCard.kt                      
+       204 +│   │       │           │   ├── PriceHistoryChart.kt                
+       205 +│   │       │           │   ├── AIMessageBubble.kt                  
+       206 +│   │       │           │   └── SourceBadge.kt                      
+       207 +│   │       │           ├── viewmodels/                             
+       208 +│   │       │           │   ├── HomeViewModel.kt                    
+       209 +│   │       │           │   ├── SearchViewModel.kt                  
+       210 +│   │       │           │   ├── ProductViewModel.kt                 
+       211 +│   │       │           │   ├── ChatViewModel.kt                    
+       212 +│   │       │           │   └── WatchlistViewModel.kt               
+       213 +│   │       │           └── theme/                                  
+       214 +│   │       │               ├── Theme.kt                            
+       215 +│   │       │               ├── Colors.kt                           
+       216 +│   │       │               └── Typography.kt                       
+       217 +│   │       ├── androidMain/                                        
+       218 +│   │       │   ├── AndroidManifest.xml                             
+       219 +│   │       │   └── kotlin/                                         
+       220 +│   │       │       └── com/threeapps/getmystuff/                   
+       221 +│   │       │           └── MainActivity.kt                         
+       222 +│   │       ├── iosMain/                                            
+       223 +│   │       │   └── kotlin/                                         
+       224 +│   │       │       └── com/threeapps/getmystuff/                   
+       225 +│   │       │           └── MainViewController.kt                   
+       226 +│   │       └── desktopMain/                                        
+       227 +│   │           └── kotlin/                                         
+       228 +│   │               └── com/threeapps/getmystuff/                   
+       229 +│   │                   └── Main.kt                                 
+       230 +│   └── iosApp/                                                     
+       231 +│       ├── iosApp.xcodeproj/                                       
+       232 +│       └── iosApp/                                                 
+       233 +│           ├── AppDelegate.swift                                   
+       234 +│           ├── ContentView.swift                                   
+       235 +│           └── Info.plist                                          
+       236  │                                                                   
+        82 -├── app-opennow/                # Open-now app                      
+        83 -│   ├── android/                                                    
+        84 -│   ├── ios/                                                        
+        85 -│   ├── desktop/                                                    
+        86 -│   └── composeApp/                                                 
+       237 +├── app-groceries/                                                  
+       238 +│   ├── build.gradle.kts                                            
+       239 +│   ├── composeApp/                                                 
+       240 +│   │   ├── build.gradle.kts                                        
+       241 +│   │   └── src/                                                    
+       242 +│   │       ├── commonMain/                                         
+       243 +│   │       │   └── kotlin/                                         
+       244 +│   │       │       └── com/threeapps/groceries/                    
+       245 +│   │       │           ├── App.kt                                  
+       246 +│   │       │           ├── navigation/                             
+       247 +│   │       │           │   └── NavGraph.kt                         
+       248 +│   │       │           ├── screens/                                
+       249 +│   │       │           │   ├── HomeScreen.kt                       
+       250 +│   │       │           │   ├── SearchResultsScreen.kt              
+       251 +│   │       │           │   ├── ProductComparisonScreen.kt          
+       252 +│   │       │           │   ├── ShoppingListScreen.kt               
+       253 +│   │       │           │   ├── StoreLocatorScreen.kt               
+       254 +│   │       │           │   └── SettingsScreen.kt                   
+       255 +│   │       │           ├── components/                             
+       256 +│   │       │           │   ├── SearchBar.kt                        
+       257 +│   │       │           │   ├── GroceryCard.kt                      
+       258 +│   │       │           │   ├── UnitPriceDisplay.kt                 
+       259 +│   │       │           │   ├── StoreLogo.kt                        
+       260 +│   │       │           │   └── ShoppingListItem.kt                 
+       261 +│   │       │           ├── viewmodels/                             
+       262 +│   │       │           │   ├── HomeViewModel.kt                    
+       263 +│   │       │           │   ├── SearchViewModel.kt                  
+       264 +│   │       │           │   ├── ComparisonViewModel.kt              
+       265 +│   │       │           │   └── ShoppingListViewModel.kt            
+       266 +│   │       │           └── theme/                                  
+       267 +│   │       │               ├── Theme.kt                            
+       268 +│   │       │               ├── Colors.kt                           
+       269 +│   │       │               └── Typography.kt                       
+       270 +│   │       ├── androidMain/                                        
+       271 +│   │       ├── iosMain/                                            
+       272 +│   │       └── desktopMain/                                        
+       273 +│   └── iosApp/                                                     
+       274  │                                                                   
+        88 -├── build.gradle.kts                                                
+        89 -├── settings.gradle.kts                                             
+        90 -└── gradle.properties                                               
+       275 +├── app-opennow/                                                    
+       276 +│   ├── build.gradle.kts                                            
+       277 +│   ├── composeApp/                                                 
+       278 +│   │   ├── build.gradle.kts                                        
+       279 +│   │   └── src/                                                    
+       280 +│   │       ├── commonMain/                                         
+       281 +│   │       │   └── kotlin/                                         
+       282 +│   │       │       └── com/threeapps/opennow/                      
+       283 +│   │       │           ├── App.kt                                  
+       284 +│   │       │           ├── navigation/                             
+       285 +│   │       │           │   └── NavGraph.kt                         
+       286 +│   │       │           ├── screens/                                
+       287 +│   │       │           │   ├── MapScreen.kt                        
+       288 +│   │       │           │   ├── ListScreen.kt                       
+       289 +│   │       │           │   ├── StoreDetailScreen.kt                
+       290 +│   │       │           │   ├── FiltersScreen.kt                    
+       291 +│   │       │           │   ├── FavoritesScreen.kt                  
+       292 +│   │       │           │   └── SettingsScreen.kt                   
+       293 +│   │       │           ├── components/                             
+       294 +│   │       │           │   ├── MapView.kt                          
+       295 +│   │       │           │   ├── StoreCard.kt                        
+       296 +│   │       │           │   ├── OpenStatusBadge.kt                  
+       297 +│   │       │           │   ├── CategoryChip.kt                     
+       298 +│   │       │           │   └── HoursDisplay.kt                     
+       299 +│   │       │           ├── viewmodels/                             
+       300 +│   │       │           │   ├── MapViewModel.kt                     
+       301 +│   │       │           │   ├── ListViewModel.kt                    
+       302 +│   │       │           │   ├── StoreDetailViewModel.kt             
+       303 +│   │       │           │   └── FavoritesViewModel.kt               
+       304 +│   │       │           └── theme/                                  
+       305 +│   │       │               ├── Theme.kt                            
+       306 +│   │       │               ├── Colors.kt                           
+       307 +│   │       │               └── Typography.kt                       
+       308 +│   │       ├── androidMain/                                        
+       309 +│   │       ├── iosMain/                                            
+       310 +│   │       └── desktopMain/                                        
+       311 +│   └── iosApp/                                                     
+       312 +│                                                                   
+       313 +└── docker-compose.yml                                              
+       314  ```                                                                 
+       315                                                                      
+       316  ---                                                                 
+       317                                                                      
+        95 -## App 1: Get-my-stuff                                              
+       318 +## Technology Stack                                                 
+       319                                                                      
+        97 -### Data Sources                                                    
+        98 -| Source | Method | API Available |                                 
+        99 -|--------|--------|---------------|                                 
+       100 -| willhaben.at | Scraping | No public API |                         
+       101 -| amazon.at/de | Amazon Product API | Yes (paid) |                  
+       102 -| geizhals.at | Scraping | No public API |                          
+       103 -| idealo.at | Scraping/API | Partner API |                          
+       104 -| refurbed.at/de | Scraping | No public API |                       
+       105 -| ebay.at | eBay API | Yes |                                        
+       320 +| Component | Technology | Version |                                
+       321 +|-----------|------------|---------|                                
+       322 +| Language | Kotlin | 2.0.21 |                                      
+       323 +| Backend Framework | Ktor | 2.3.7 |                                
+       324 +| Database | PostgreSQL | 15 |                                      
+       325 +| Cache | Redis | 7.x |                                             
+       326 +| ORM | Exposed | 0.45.0 |                                          
+       327 +| Mobile/Desktop UI | Compose Multiplatform | 1.6.0 |               
+       328 +| Network Client | Ktor Client | 2.3.7 |                            
+       329 +| DI | Koin | 3.5.3 |                                               
+       330 +| Async | Kotlin Coroutines | 1.8.0 |                               
+       331 +| Serialization | Kotlinx Serialization | 1.6.2 |                   
+       332 +| Scraping | Jsoup | 1.17.2 |                                       
+       333 +| AI/LLM | Perplexity API + Gemini API | Latest |                   
+       334 +| Maps | Google Maps SDK / Apple MapKit | - |                       
+       335 +| Auth | JWT | 0.12.5 |                                             
+       336 +| Push | Firebase / APNs | - |                                      
+       337 +| Build | Gradle | 8.5 |                                            
+       338                                                                      
+       107 -### AI Features                                                     
+       108 -1. **Natural Language Search**: "Find me a MacBook Pro under        
+           -€800"                                                               
+       109 -2. **Smart Matching**: Filters out accessories, finds exact p       
+           -roducts                                                             
+       110 -3. **Price Prediction**: ML model trained on historical price       
+           -s                                                                   
+       111 -4. **Conversational Agent**: Chat interface for complex queri       
+           -es                                                                  
+       112 -5. **Deal Alerts**: Push notifications for price drops              
+       339 +---                                                                 
+       340                                                                      
+       114 -### AI Integration (Perplexity + Gemini)                            
+       341 +## Detailed Implementation                                          
+       342 +                                                                    
+       343 +### File 1: settings.gradle.kts                                     
+       344  ```kotlin                                                           
+       116 -// Primary: Perplexity API for search-augmented responses           
+       117 -// Fallback: Google Gemini for reliability                          
+       345 +rootProject.name = "3apps"                                          
+       346 +                                                                    
+       347 +pluginManagement {                                                  
+       348 +    repositories {                                                  
+       349 +        google()                                                    
+       350 +        gradlePluginPortal()                                        
+       351 +        mavenCentral()                                              
+       352 +    }                                                               
+       353 +}                                                                   
+       354 +                                                                    
+       355 +dependencyResolutionManagement {                                    
+       356 +    repositories {                                                  
+       357 +        google()                                                    
+       358 +        mavenCentral()                                              
+       359 +    }                                                               
+       360 +}                                                                   
+       361 +                                                                    
+       362 +include(":backend")                                                 
+       363 +include(":shared")                                                  
+       364 +include(":app-getmystuff:composeApp")                               
+       365 +include(":app-groceries:composeApp")                                
+       366 +include(":app-opennow:composeApp")                                  
+       367 +```                                                                 
+       368 +                                                                    
+       369 +### File 2: build.gradle.kts (root)                                 
+       370 +```kotlin                                                           
+       371 +plugins {                                                           
+       372 +    alias(libs.plugins.kotlinMultiplatform) apply false             
+       373 +    alias(libs.plugins.kotlinJvm) apply false                       
+       374 +    alias(libs.plugins.androidApplication) apply false              
+       375 +    alias(libs.plugins.androidLibrary) apply false                  
+       376 +    alias(libs.plugins.jetbrainsCompose) apply false                
+       377 +    alias(libs.plugins.compose.compiler) apply false                
+       378 +    alias(libs.plugins.kotlinSerialization) apply false             
+       379 +}                                                                   
+       380 +                                                                    
+       381 +allprojects {                                                       
+       382 +    group = "com.threeapps"                                         
+       383 +    version = "1.0.0"                                               
+       384 +}                                                                   
+       385 +```                                                                 
+       386 +                                                                    
+       387 +### File 3: gradle.properties                                       
+       388 +```properties                                                       
+       389 +kotlin.code.style=official                                          
+       390 +android.useAndroidX=true                                            
+       391 +android.nonTransitiveRClass=true                                    
+       392 +                                                                    
+       393 +# Compose                                                           
+       394 +org.jetbrains.compose.experimental.jscanvas.enabled=true            
+       395 +org.jetbrains.compose.experimental.macos.enabled=true               
+       396 +org.jetbrains.compose.experimental.uikit.enabled=true               
+       397 +                                                                    
+       398 +# Kotlin                                                            
+       399 +kotlin.mpp.stability.nowarn=true                                    
+       400 +kotlin.native.cacheKind=none                                        
+       401 +                                                                    
+       402 +# Memory                                                            
+       403 +org.gradle.jvmargs=-Xmx4096m -Dfile.encoding=UTF-8                  
+       404 +```                                                                 
+       405 +                                                                    
+       406 +### File 4: gradle/libs.versions.toml                               
+       407 +```toml                                                             
+       408 +[versions]                                                          
+       409 +kotlin = "2.0.21"                                                   
+       410 +compose = "1.6.0"                                                   
+       411 +ktor = "2.3.7"                                                      
+       412 +coroutines = "1.8.0"                                                
+       413 +serialization = "1.6.2"                                             
+       414 +koin = "3.5.3"                                                      
+       415 +exposed = "0.45.0"                                                  
+       416 +logback = "1.4.14"                                                  
+       417 +jsoup = "1.17.2"                                                    
+       418 +android-compileSdk = "34"                                           
+       419 +android-minSdk = "24"                                               
+       420 +android-targetSdk = "34"                                            
+       421 +                                                                    
+       422 +[libraries]                                                         
+       423 +# Ktor Server                                                       
+       424 +ktor-server-core = { module = "io.ktor:ktor-server-core-jvm",       
+           + version.ref = "ktor" }                                             
+       425 +ktor-server-netty = { module = "io.ktor:ktor-server-netty-jvm       
+           +", version.ref = "ktor" }                                           
+       426 +ktor-server-content-negotiation = { module = "io.ktor:ktor-se       
+           +rver-content-negotiation-jvm", version.ref = "ktor" }               
+       427 +ktor-server-auth = { module = "io.ktor:ktor-server-auth-jvm",       
+           + version.ref = "ktor" }                                             
+       428 +ktor-server-auth-jwt = { module = "io.ktor:ktor-server-auth-j       
+           +wt-jvm", version.ref = "ktor" }                                     
+       429 +ktor-serialization-json = { module = "io.ktor:ktor-serializat       
+           +ion-kotlinx-json-jvm", version.ref = "ktor" }                       
+       430 +                                                                    
+       431 +# Ktor Client                                                       
+       432 +ktor-client-core = { module = "io.ktor:ktor-client-core", ver       
+           +sion.ref = "ktor" }                                                 
+       433 +ktor-client-cio = { module = "io.ktor:ktor-client-cio", versi       
+           +on.ref = "ktor" }                                                   
+       434 +ktor-client-content-negotiation = { module = "io.ktor:ktor-cl       
+           +ient-content-negotiation", version.ref = "ktor" }                   
+       435 +ktor-client-darwin = { module = "io.ktor:ktor-client-darwin",       
+           + version.ref = "ktor" }                                             
+       436 +ktor-client-android = { module = "io.ktor:ktor-client-android       
+           +", version.ref = "ktor" }                                           
+       437 +                                                                    
+       438 +# Database                                                          
+       439 +exposed-core = { module = "org.jetbrains.exposed:exposed-core       
+           +", version.ref = "exposed" }                                        
+       440 +exposed-dao = { module = "org.jetbrains.exposed:exposed-dao",       
+           + version.ref = "exposed" }                                          
+       441 +exposed-jdbc = { module = "org.jetbrains.exposed:exposed-jdbc       
+           +", version.ref = "exposed" }                                        
+       442 +postgresql = { module = "org.postgresql:postgresql", version        
+           += "42.7.1" }                                                        
+       443 +hikari = { module = "com.zaxxer:HikariCP", version = "5.1.0"        
+           +}                                                                   
+       444 +                                                                    
+       445 +# Kotlin                                                            
+       446 +kotlinx-coroutines-core = { module = "org.jetbrains.kotlinx:k       
+           +otlinx-coroutines-core", version.ref = "coroutines" }               
+       447 +kotlinx-serialization-json = { module = "org.jetbrains.kotlin       
+           +x:kotlinx-serialization-json", version.ref = "serialization"        
+           +}                                                                   
+       448 +kotlinx-datetime = { module = "org.jetbrains.kotlinx:kotlinx-       
+           +datetime", version = "0.5.0" }                                      
+       449 +                                                                    
+       450 +# DI                                                                
+       451 +koin-core = { module = "io.insert-koin:koin-core", version.re       
+           +f = "koin" }                                                        
+       452 +koin-ktor = { module = "io.insert-koin:koin-ktor", version.re       
+           +f = "koin" }                                                        
+       453 +koin-compose = { module = "io.insert-koin:koin-compose", vers       
+           +ion.ref = "koin" }                                                  
+       454 +                                                                    
+       455 +# Scraping                                                          
+       456 +jsoup = { module = "org.jsoup:jsoup", version.ref = "jsoup" }       
+       457 +                                                                    
+       458 +# Logging                                                           
+       459 +logback = { module = "ch.qos.logback:logback-classic", versio       
+           +n.ref = "logback" }                                                 
+       460 +                                                                    
+       461 +[plugins]                                                           
+       462 +kotlinJvm = { id = "org.jetbrains.kotlin.jvm", version.ref =        
+           +"kotlin" }                                                          
+       463 +kotlinMultiplatform = { id = "org.jetbrains.kotlin.multiplatf       
+           +orm", version.ref = "kotlin" }                                      
+       464 +kotlinSerialization = { id = "org.jetbrains.kotlin.plugin.ser       
+           +ialization", version.ref = "kotlin" }                               
+       465 +jetbrainsCompose = { id = "org.jetbrains.compose", version.re       
+           +f = "compose" }                                                     
+       466 +compose-compiler = { id = "org.jetbrains.kotlin.plugin.compos       
+           +e", version.ref = "kotlin" }                                        
+       467 +androidApplication = { id = "com.android.application", versio       
+           +n = "8.2.2" }                                                       
+       468 +androidLibrary = { id = "com.android.library", version = "8.2       
+           +.2" }                                                               
+       469 +```                                                                 
+       470 +                                                                    
+       471 +### File 5: backend/build.gradle.kts                                
+       472 +```kotlin                                                           
+       473 +plugins {                                                           
+       474 +    alias(libs.plugins.kotlinJvm)                                   
+       475 +    alias(libs.plugins.kotlinSerialization)                         
+       476 +    application                                                     
+       477 +}                                                                   
+       478 +                                                                    
+       479 +application {                                                       
+       480 +    mainClass.set("com.threeapps.backend.ApplicationKt")            
+       481 +}                                                                   
+       482 +                                                                    
+       483 +dependencies {                                                      
+       484 +    // Ktor Server                                                  
+       485 +    implementation(libs.ktor.server.core)                           
+       486 +    implementation(libs.ktor.server.netty)                          
+       487 +    implementation(libs.ktor.server.content.negotiation)            
+       488 +    implementation(libs.ktor.server.auth)                           
+       489 +    implementation(libs.ktor.server.auth.jwt)                       
+       490 +    implementation(libs.ktor.serialization.json)                    
+       491 +                                                                    
+       492 +    // Ktor Client (for scraping and API calls)                     
+       493 +    implementation(libs.ktor.client.core)                           
+       494 +    implementation(libs.ktor.client.cio)                            
+       495 +    implementation(libs.ktor.client.content.negotiation)            
+       496 +                                                                    
+       497 +    // Database                                                     
+       498 +    implementation(libs.exposed.core)                               
+       499 +    implementation(libs.exposed.dao)                                
+       500 +    implementation(libs.exposed.jdbc)                               
+       501 +    implementation(libs.postgresql)                                 
+       502 +    implementation(libs.hikari)                                     
+       503 +                                                                    
+       504 +    // Kotlin                                                       
+       505 +    implementation(libs.kotlinx.coroutines.core)                    
+       506 +    implementation(libs.kotlinx.serialization.json)                 
+       507 +    implementation(libs.kotlinx.datetime)                           
+       508 +                                                                    
+       509 +    // DI                                                           
+       510 +    implementation(libs.koin.core)                                  
+       511 +    implementation(libs.koin.ktor)                                  
+       512 +                                                                    
+       513 +    // Scraping                                                     
+       514 +    implementation(libs.jsoup)                                      
+       515 +                                                                    
+       516 +    // Logging                                                      
+       517 +    implementation(libs.logback)                                    
+       518 +}                                                                   
+       519 +```                                                                 
+       520 +                                                                    
+       521 +### File 6: backend/src/main/kotlin/com/threeapps/backend/App       
+           +lication.kt                                                         
+       522 +```kotlin                                                           
+       523 +package com.threeapps.backend                                       
+       524 +                                                                    
+       525 +import io.ktor.server.application.*                                 
+       526 +import io.ktor.server.engine.*                                      
+       527 +import io.ktor.server.netty.*                                       
+       528 +import io.ktor.server.plugins.contentnegotiation.*                  
+       529 +import io.ktor.serialization.kotlinx.json.*                         
+       530 +import org.koin.ktor.plugin.Koin                                    
+       531 +import com.threeapps.backend.config.configureDatabase               
+       532 +import com.threeapps.backend.config.configureKoin                   
+       533 +import com.threeapps.backend.routes.*                               
+       534 +                                                                    
+       535 +fun main() {                                                        
+       536 +    embeddedServer(Netty, port = 8080, host = "0.0.0.0") {          
+       537 +        configurePlugins()                                          
+       538 +        configureRoutes()                                           
+       539 +    }.start(wait = true)                                            
+       540 +}                                                                   
+       541 +                                                                    
+       542 +fun Application.configurePlugins() {                                
+       543 +    install(ContentNegotiation) {                                   
+       544 +        json()                                                      
+       545 +    }                                                               
+       546 +    install(Koin) {                                                 
+       547 +        modules(configureKoin())                                    
+       548 +    }                                                               
+       549 +    configureDatabase()                                             
+       550 +}                                                                   
+       551 +                                                                    
+       552 +fun Application.configureRoutes() {                                 
+       553 +    authRoutes()                                                    
+       554 +    productRoutes()                                                 
+       555 +    groceryRoutes()                                                 
+       556 +    locationRoutes()                                                
+       557 +    aiRoutes()                                                      
+       558 +}                                                                   
+       559 +```                                                                 
+       560 +                                                                    
+       561 +### File 7: backend/src/main/kotlin/com/threeapps/backend/ser       
+           +vices/ai/AIService.kt                                               
+       562 +```kotlin                                                           
+       563 +package com.threeapps.backend.services.ai                           
+       564 +                                                                    
+       565 +import kotlinx.coroutines.Dispatchers                               
+       566 +import kotlinx.coroutines.withContext                               
+       567 +                                                                    
+       568  class AIService(                                                    
+       569      private val perplexityClient: PerplexityClient,                 
+       570      private val geminiClient: GeminiClient                          
+       571  ) {                                                                 
+       122 -    suspend fun processQuery(query: String): AIResponse {           
+       123 -        return try {                                                
+       124 -            perplexityClient.chat(query) // Real-time web sea       
+           -rch capability                                                      
+       125 -        } catch (e: Exception) {                                    
+       126 -            geminiClient.generate(query) // Fallback                
+       572 +    suspend fun processQuery(query: String, context: QueryCon       
+           +text): AIResponse {                                                 
+       573 +        return withContext(Dispatchers.IO) {                        
+       574 +            try {                                                   
+       575 +                // Primary: Perplexity for search-augmented r       
+           +esponses                                                            
+       576 +                perplexityClient.chat(query, context)               
+       577 +            } catch (e: Exception) {                                
+       578 +                // Fallback: Gemini                                 
+       579 +                geminiClient.generate(query, context)               
+       580 +            }                                                       
+       581          }                                                           
+       582      }                                                               
+       583 +                                                                    
+       584 +    suspend fun extractProductIntent(naturalLanguageQuery: St       
+           +ring): ProductSearchIntent {                                        
+       585 +        val prompt = """                                            
+       586 +            Extract product search parameters from this query       
+           +: "$naturalLanguageQuery"                                           
+       587 +            Return JSON with: productName, maxPrice, conditio       
+           +n (new/used/refurbished), category                                  
+       588 +        """.trimIndent()                                            
+       589 +                                                                    
+       590 +        val response = processQuery(prompt, QueryContext.PROD       
+           +UCT_EXTRACTION)                                                     
+       591 +        return parseProductIntent(response)                         
+       592 +    }                                                               
+       593 +                                                                    
+       594 +    suspend fun predictPrice(productId: String, priceHistory:       
+           + List<PricePoint>): PricePrediction {                               
+       595 +        // ML-based price prediction logic                          
+       596 +        // Uses historical data to predict future prices            
+       597 +    }                                                               
+       598  }                                                                   
+       599 +                                                                    
+       600 +data class AIResponse(                                              
+       601 +    val text: String,                                               
+       602 +    val sources: List<String> = emptyList(),                        
+       603 +    val confidence: Float = 0f                                      
+       604 +)                                                                   
+       605 +                                                                    
+       606 +data class ProductSearchIntent(                                     
+       607 +    val productName: String,                                        
+       608 +    val maxPrice: Double?,                                          
+       609 +    val condition: String?,                                         
+       610 +    val category: String?                                           
+       611 +)                                                                   
+       612  ```                                                                 
+       613                                                                      
+       132 -### Key Screens                                                     
+       133 -- Home (search + recent)                                            
+       134 -- Search Results (unified list from all sources)                    
+       135 -- Product Detail (price history, predictions)                       
+       136 -- Chat Interface (AI agent)                                         
+       137 -- Watchlist & Alerts                                                
+       138 -- Settings                                                          
+       614 +### File 8: backend/src/main/kotlin/com/threeapps/backend/ser       
+           +vices/scraping/WillhabenScraper.kt                                  
+       615 +```kotlin                                                           
+       616 +package com.threeapps.backend.services.scraping                     
+       617                                                                      
+       618 +import org.jsoup.Jsoup                                              
+       619 +import org.jsoup.nodes.Document                                     
+       620 +import kotlinx.coroutines.Dispatchers                               
+       621 +import kotlinx.coroutines.withContext                               
+       622 +import com.threeapps.backend.models.Product                         
+       623 +                                                                    
+       624 +class WillhabenScraper : Scraper {                                  
+       625 +    private val baseUrl = "https://www.willhaben.at"                
+       626 +                                                                    
+       627 +    override suspend fun search(query: String, maxResults: In       
+           +t): List<Product> {                                                 
+       628 +        return withContext(Dispatchers.IO) {                        
+       629 +            val searchUrl = "$baseUrl/iad/kaufen-und-verkaufe       
+           +n/marktplatz?keyword=$query"                                        
+       630 +            val document = Jsoup.connect(searchUrl)                 
+       631 +                .userAgent("Mozilla/5.0")                           
+       632 +                .timeout(10000)                                     
+       633 +                .get()                                              
+       634 +                                                                    
+       635 +            parseSearchResults(document).take(maxResults)           
+       636 +        }                                                           
+       637 +    }                                                               
+       638 +                                                                    
+       639 +    private fun parseSearchResults(document: Document): List<       
+           +Product> {                                                          
+       640 +        return document.select("[data-testid='ad-list-item']"       
+           +).map { element ->                                                  
+       641 +            Product(                                                
+       642 +                id = element.attr("id"),                            
+       643 +                title = element.select("[data-testid='ad-titl       
+           +e']").text(),                                                       
+       644 +                price = parsePrice(element.select("[data-test       
+           +id='ad-price']").text()),                                           
+       645 +                imageUrl = element.select("img").attr("src"),       
+       646 +                url = baseUrl + element.select("a").attr("hre       
+           +f"),                                                                
+       647 +                source = "willhaben",                               
+       648 +                condition = detectCondition(element.text())         
+       649 +            )                                                       
+       650 +        }                                                           
+       651 +    }                                                               
+       652 +                                                                    
+       653 +    private fun parsePrice(priceText: String): Double {             
+       654 +        return priceText.replace("[^0-9,.]".toRegex(), "")          
+       655 +            .replace(",", ".")                                      
+       656 +            .toDoubleOrNull() ?: 0.0                                
+       657 +    }                                                               
+       658 +                                                                    
+       659 +    private fun detectCondition(text: String): String {             
+       660 +        return when {                                               
+       661 +            text.contains("neu", ignoreCase = true) -> "new"        
+       662 +            text.contains("gebraucht", ignoreCase = true) ->        
+           +"used"                                                              
+       663 +            else -> "unknown"                                       
+       664 +        }                                                           
+       665 +    }                                                               
+       666 +}                                                                   
+       667 +```                                                                 
+       668 +                                                                    
+       669 +### File 9: shared/build.gradle.kts                                 
+       670 +```kotlin                                                           
+       671 +plugins {                                                           
+       672 +    alias(libs.plugins.kotlinMultiplatform)                         
+       673 +    alias(libs.plugins.kotlinSerialization)                         
+       674 +    alias(libs.plugins.androidLibrary)                              
+       675 +}                                                                   
+       676 +                                                                    
+       677 +kotlin {                                                            
+       678 +    androidTarget {                                                 
+       679 +        compilations.all {                                          
+       680 +            kotlinOptions {                                         
+       681 +                jvmTarget = "17"                                    
+       682 +            }                                                       
+       683 +        }                                                           
+       684 +    }                                                               
+       685 +                                                                    
+       686 +    listOf(                                                         
+       687 +        iosX64(),                                                   
+       688 +        iosArm64(),                                                 
+       689 +        iosSimulatorArm64()                                         
+       690 +    ).forEach {                                                     
+       691 +        it.binaries.framework {                                     
+       692 +            baseName = "shared"                                     
+       693 +            isStatic = true                                         
+       694 +        }                                                           
+       695 +    }                                                               
+       696 +                                                                    
+       697 +    jvm("desktop")                                                  
+       698 +                                                                    
+       699 +    sourceSets {                                                    
+       700 +        val commonMain by getting {                                 
+       701 +            dependencies {                                          
+       702 +                implementation(libs.ktor.client.core)               
+       703 +                implementation(libs.ktor.client.content.negot       
+           +iation)                                                             
+       704 +                implementation(libs.ktor.serialization.json)        
+       705 +                implementation(libs.kotlinx.coroutines.core)        
+       706 +                implementation(libs.kotlinx.serialization.jso       
+           +n)                                                                  
+       707 +                implementation(libs.kotlinx.datetime)               
+       708 +                implementation(libs.koin.core)                      
+       709 +            }                                                       
+       710 +        }                                                           
+       711 +                                                                    
+       712 +        val androidMain by getting {                                
+       713 +            dependencies {                                          
+       714 +                implementation(libs.ktor.client.android)            
+       715 +            }                                                       
+       716 +        }                                                           
+       717 +                                                                    
+       718 +        val iosMain by creating {                                   
+       719 +            dependsOn(commonMain)                                   
+       720 +            dependencies {                                          
+       721 +                implementation(libs.ktor.client.darwin)             
+       722 +            }                                                       
+       723 +        }                                                           
+       724 +                                                                    
+       725 +        val desktopMain by getting {                                
+       726 +            dependencies {                                          
+       727 +                implementation(libs.ktor.client.cio)                
+       728 +            }                                                       
+       729 +        }                                                           
+       730 +    }                                                               
+       731 +}                                                                   
+       732 +                                                                    
+       733 +android {                                                           
+       734 +    namespace = "com.threeapps.shared"                              
+       735 +    compileSdk = libs.versions.android.compileSdk.get().toInt       
+           +()                                                                  
+       736 +    defaultConfig {                                                 
+       737 +        minSdk = libs.versions.android.minSdk.get().toInt()         
+       738 +    }                                                               
+       739 +}                                                                   
+       740 +```                                                                 
+       741 +                                                                    
+       742 +### File 10: shared/src/commonMain/kotlin/com/threeapps/share       
+           +d/models/Product.kt                                                 
+       743 +```kotlin                                                           
+       744 +package com.threeapps.shared.models                                 
+       745 +                                                                    
+       746 +import kotlinx.serialization.Serializable                           
+       747 +import kotlinx.datetime.Instant                                     
+       748 +                                                                    
+       749 +@Serializable                                                       
+       750 +data class Product(                                                 
+       751 +    val id: String,                                                 
+       752 +    val title: String,                                              
+       753 +    val description: String? = null,                                
+       754 +    val price: Double,                                              
+       755 +    val currency: String = "EUR",                                   
+       756 +    val imageUrl: String? = null,                                   
+       757 +    val url: String,                                                
+       758 +    val source: ProductSource,                                      
+       759 +    val condition: ProductCondition,                                
+       760 +    val seller: String? = null,                                     
+       761 +    val location: String? = null,                                   
+       762 +    val lastUpdated: Instant,                                       
+       763 +    val priceHistory: List<PricePoint> = emptyList()                
+       764 +)                                                                   
+       765 +                                                                    
+       766 +@Serializable                                                       
+       767 +enum class ProductSource {                                          
+       768 +    WILLHABEN, AMAZON, GEIZHALS, IDEALO, REFURBED, EBAY             
+       769 +}                                                                   
+       770 +                                                                    
+       771 +@Serializable                                                       
+       772 +enum class ProductCondition {                                       
+       773 +    NEW, USED, REFURBISHED, UNKNOWN                                 
+       774 +}                                                                   
+       775 +                                                                    
+       776 +@Serializable                                                       
+       777 +data class PricePoint(                                              
+       778 +    val price: Double,                                              
+       779 +    val timestamp: Instant                                          
+       780 +)                                                                   
+       781 +```                                                                 
+       782 +                                                                    
+       783 +### File 11: shared/src/commonMain/kotlin/com/threeapps/share       
+           +d/models/GroceryItem.kt                                             
+       784 +```kotlin                                                           
+       785 +package com.threeapps.shared.models                                 
+       786 +                                                                    
+       787 +import kotlinx.serialization.Serializable                           
+       788 +                                                                    
+       789 +@Serializable                                                       
+       790 +data class GroceryItem(                                             
+       791 +    val id: String,                                                 
+       792 +    val name: String,                                               
+       793 +    val brand: String? = null,                                      
+       794 +    val price: Double,                                              
+       795 +    val currency: String = "EUR",                                   
+       796 +    val quantity: Double,                                           
+       797 +    val unit: GroceryUnit,                                          
+       798 +    val pricePerUnit: Double, // Calculated: price per kg/lit       
+           +er                                                                  
+       799 +    val imageUrl: String? = null,                                   
+       800 +    val store: GroceryStore,                                        
+       801 +    val category: String,                                           
+       802 +    val isOrganic: Boolean = false,                                 
+       803 +    val isOnSale: Boolean = false,                                  
+       804 +    val originalPrice: Double? = null                               
+       805 +)                                                                   
+       806 +                                                                    
+       807 +@Serializable                                                       
+       808 +enum class GroceryUnit {                                            
+       809 +    KG, G, L, ML, PIECE, PACK                                       
+       810 +}                                                                   
+       811 +                                                                    
+       812 +@Serializable                                                       
+       813 +enum class GroceryStore {                                           
+       814 +    BILLA, BILLA_PLUS, SPAR, INTERSPAR, HOFER, LIDL, PENNY, U       
+           +NIMARKT, MPREIS                                                     
+       815 +}                                                                   
+       816 +                                                                    
+       817 +fun GroceryItem.calculatePricePerKg(): Double {                     
+       818 +    return when (unit) {                                            
+       819 +        GroceryUnit.KG -> price / quantity                          
+       820 +        GroceryUnit.G -> (price / quantity) * 1000                  
+       821 +        else -> pricePerUnit                                        
+       822 +    }                                                               
+       823 +}                                                                   
+       824 +```                                                                 
+       825 +                                                                    
+       826 +### File 12: app-getmystuff/composeApp/src/commonMain/kotlin/       
+           +com/threeapps/getmystuff/screens/HomeScreen.kt                      
+       827 +```kotlin                                                           
+       828 +package com.threeapps.getmystuff.screens                            
+       829 +                                                                    
+       830 +import androidx.compose.foundation.layout.*                         
+       831 +import androidx.compose.foundation.lazy.LazyColumn                  
+       832 +import androidx.compose.foundation.lazy.items                       
+       833 +import androidx.compose.material3.*                                 
+       834 +import androidx.compose.runtime.*                                   
+       835 +import androidx.compose.ui.Alignment                                
+       836 +import androidx.compose.ui.Modifier                                 
+       837 +import androidx.compose.ui.unit.dp                                  
+       838 +import com.threeapps.getmystuff.components.SearchBar                
+       839 +import com.threeapps.getmystuff.components.ProductCard              
+       840 +import com.threeapps.getmystuff.viewmodels.HomeViewModel            
+       841 +import org.koin.compose.koinInject                                  
+       842 +                                                                    
+       843 +@Composable                                                         
+       844 +fun HomeScreen(                                                     
+       845 +    viewModel: HomeViewModel = koinInject(),                        
+       846 +    onProductClick: (String) -> Unit,                               
+       847 +    onChatClick: () -> Unit                                         
+       848 +) {                                                                 
+       849 +    val uiState by viewModel.uiState.collectAsState()               
+       850 +                                                                    
+       851 +    Scaffold(                                                       
+       852 +        floatingActionButton = {                                    
+       853 +            FloatingActionButton(onClick = onChatClick) {           
+       854 +                Icon(Icons.Default.Chat, "AI Chat")                 
+       855 +            }                                                       
+       856 +        }                                                           
+       857 +    ) { padding ->                                                  
+       858 +        Column(                                                     
+       859 +            modifier = Modifier                                     
+       860 +                .fillMaxSize()                                      
+       861 +                .padding(padding)                                   
+       862 +                .padding(16.dp)                                     
+       863 +        ) {                                                         
+       864 +            Text(                                                   
+       865 +                text = "Get My Stuff",                              
+       866 +                style = MaterialTheme.typography.headlineLarg       
+           +e,                                                                  
+       867 +                modifier = Modifier.padding(bottom = 16.dp)         
+       868 +            )                                                       
+       869 +                                                                    
+       870 +            SearchBar(                                              
+       871 +                query = uiState.searchQuery,                        
+       872 +                onQueryChange = viewModel::updateSearchQuery,       
+       873 +                onSearch = viewModel::search,                       
+       874 +                placeholder = "Search products across all sto       
+           +res..."                                                             
+       875 +            )                                                       
+       876 +                                                                    
+       877 +            Spacer(modifier = Modifier.height(24.dp))               
+       878 +                                                                    
+       879 +            if (uiState.isLoading) {                                
+       880 +                CircularProgressIndicator(                          
+       881 +                    modifier = Modifier.align(Alignment.Cente       
+           +rHorizontally)                                                      
+       882 +                )                                                   
+       883 +            }                                                       
+       884 +                                                                    
+       885 +            if (uiState.recentSearches.isNotEmpty()) {              
+       886 +                Text(                                               
+       887 +                    text = "Recent Searches",                       
+       888 +                    style = MaterialTheme.typography.titleMed       
+           +ium,                                                                
+       889 +                    modifier = Modifier.padding(bottom = 8.dp       
+           +)                                                                   
+       890 +                )                                                   
+       891 +                                                                    
+       892 +                LazyColumn {                                        
+       893 +                    items(uiState.recentSearches) { search ->       
+       894 +                        RecentSearchItem(                           
+       895 +                            search = search,                        
+       896 +                            onClick = { viewModel.search(sear       
+           +ch) }                                                               
+       897 +                        )                                           
+       898 +                    }                                               
+       899 +                }                                                   
+       900 +            }                                                       
+       901 +                                                                    
+       902 +            if (uiState.watchlistItems.isNotEmpty()) {              
+       903 +                Spacer(modifier = Modifier.height(24.dp))           
+       904 +                Text(                                               
+       905 +                    text = "Watchlist Updates",                     
+       906 +                    style = MaterialTheme.typography.titleMed       
+           +ium,                                                                
+       907 +                    modifier = Modifier.padding(bottom = 8.dp       
+           +)                                                                   
+       908 +                )                                                   
+       909 +                                                                    
+       910 +                LazyColumn {                                        
+       911 +                    items(uiState.watchlistItems) { product -       
+           +>                                                                   
+       912 +                        ProductCard(                                
+       913 +                            product = product,                      
+       914 +                            onClick = { onProductClick(produc       
+           +t.id) }                                                             
+       915 +                        )                                           
+       916 +                    }                                               
+       917 +                }                                                   
+       918 +            }                                                       
+       919 +        }                                                           
+       920 +    }                                                               
+       921 +}                                                                   
+       922 +```                                                                 
+       923 +                                                                    
+       924 +### File 13: app-getmystuff/composeApp/src/commonMain/kotlin/       
+           +com/threeapps/getmystuff/screens/ChatScreen.kt                      
+       925 +```kotlin                                                           
+       926 +package com.threeapps.getmystuff.screens                            
+       927 +                                                                    
+       928 +import androidx.compose.foundation.layout.*                         
+       929 +import androidx.compose.foundation.lazy.LazyColumn                  
+       930 +import androidx.compose.foundation.lazy.items                       
+       931 +import androidx.compose.foundation.lazy.rememberLazyListState       
+       932 +import androidx.compose.material3.*                                 
+       933 +import androidx.compose.runtime.*                                   
+       934 +import androidx.compose.ui.Alignment                                
+       935 +import androidx.compose.ui.Modifier                                 
+       936 +import androidx.compose.ui.unit.dp                                  
+       937 +import com.threeapps.getmystuff.components.AIMessageBubble          
+       938 +import com.threeapps.getmystuff.components.UserMessageBubble        
+       939 +import com.threeapps.getmystuff.components.ProductSuggestionC       
+           +ard                                                                 
+       940 +import com.threeapps.getmystuff.viewmodels.ChatViewModel            
+       941 +import org.koin.compose.koinInject                                  
+       942 +                                                                    
+       943 +@Composable                                                         
+       944 +fun ChatScreen(                                                     
+       945 +    viewModel: ChatViewModel = koinInject(),                        
+       946 +    onProductClick: (String) -> Unit                                
+       947 +) {                                                                 
+       948 +    val uiState by viewModel.uiState.collectAsState()               
+       949 +    val listState = rememberLazyListState()                         
+       950 +    var inputText by remember { mutableStateOf("") }                
+       951 +                                                                    
+       952 +    LaunchedEffect(uiState.messages.size) {                         
+       953 +        if (uiState.messages.isNotEmpty()) {                        
+       954 +            listState.animateScrollToItem(uiState.messages.si       
+           +ze - 1)                                                             
+       955 +        }                                                           
+       956 +    }                                                               
+       957 +                                                                    
+       958 +    Scaffold(                                                       
+       959 +        topBar = {                                                  
+       960 +            TopAppBar(                                              
+       961 +                title = { Text("AI Shopping Assistant") }           
+       962 +            )                                                       
+       963 +        }                                                           
+       964 +    ) { padding ->                                                  
+       965 +        Column(                                                     
+       966 +            modifier = Modifier                                     
+       967 +                .fillMaxSize()                                      
+       968 +                .padding(padding)                                   
+       969 +        ) {                                                         
+       970 +            // Chat messages                                        
+       971 +            LazyColumn(                                             
+       972 +                state = listState,                                  
+       973 +                modifier = Modifier                                 
+       974 +                    .weight(1f)                                     
+       975 +                    .fillMaxWidth()                                 
+       976 +                    .padding(horizontal = 16.dp),                   
+       977 +                verticalArrangement = Arrangement.spacedBy(8.       
+           +dp)                                                                 
+       978 +            ) {                                                     
+       979 +                items(uiState.messages) { message ->                
+       980 +                    when (message) {                                
+       981 +                        is ChatMessage.User -> UserMessageBub       
+           +ble(message.text)                                                   
+       982 +                        is ChatMessage.AI -> AIMessageBubble(       
+       983 +                            text = message.text,                    
+       984 +                            products = message.suggestedProdu       
+           +cts,                                                                
+       985 +                            onProductClick = onProductClick         
+       986 +                        )                                           
+       987 +                    }                                               
+       988 +                }                                                   
+       989 +                                                                    
+       990 +                if (uiState.isTyping) {                             
+       991 +                    item {                                          
+       992 +                        TypingIndicator()                           
+       993 +                    }                                               
+       994 +                }                                                   
+       995 +            }                                                       
+       996 +                                                                    
+       997 +            // Input field                                          
+       998 +            Row(                                                    
+       999 +                modifier = Modifier                                 
+      1000 +                    .fillMaxWidth()                                 
+      1001 +                    .padding(16.dp),                                
+      1002 +                verticalAlignment = Alignment.CenterVerticall       
+           +y                                                                   
+      1003 +            ) {                                                     
+      1004 +                OutlinedTextField(                                  
+      1005 +                    value = inputText,                              
+      1006 +                    onValueChange = { inputText = it },             
+      1007 +                    modifier = Modifier.weight(1f),                 
+      1008 +                    placeholder = { Text("Ask me to find prod       
+           +ucts...") },                                                        
+      1009 +                    maxLines = 3                                    
+      1010 +                )                                                   
+      1011 +                                                                    
+      1012 +                Spacer(modifier = Modifier.width(8.dp))             
+      1013 +                                                                    
+      1014 +                IconButton(                                         
+      1015 +                    onClick = {                                     
+      1016 +                        if (inputText.isNotBlank()) {               
+      1017 +                            viewModel.sendMessage(inputText)        
+      1018 +                            inputText = ""                          
+      1019 +                        }                                           
+      1020 +                    }                                               
+      1021 +                ) {                                                 
+      1022 +                    Icon(Icons.Default.Send, "Send")                
+      1023 +                }                                                   
+      1024 +            }                                                       
+      1025 +        }                                                           
+      1026 +    }                                                               
+      1027 +}                                                                   
+      1028 +                                                                    
+      1029 +@Composable                                                         
+      1030 +private fun TypingIndicator() {                                     
+      1031 +    Row(                                                            
+      1032 +        modifier = Modifier.padding(8.dp),                          
+      1033 +        horizontalArrangement = Arrangement.spacedBy(4.dp)          
+      1034 +    ) {                                                             
+      1035 +        repeat(3) {                                                 
+      1036 +            Surface(                                                
+      1037 +                shape = CircleShape,                                
+      1038 +                color = MaterialTheme.colorScheme.primary.cop       
+           +y(alpha = 0.5f),                                                    
+      1039 +                modifier = Modifier.size(8.dp)                      
+      1040 +            ) {}                                                    
+      1041 +        }                                                           
+      1042 +    }                                                               
+      1043 +}                                                                   
+      1044 +```                                                                 
+      1045 +                                                                    
+      1046 +### File 14: docker-compose.yml                                     
+      1047 +```yaml                                                             
+      1048 +version: '3.8'                                                      
+      1049 +                                                                    
+      1050 +services:                                                           
+      1051 +  postgres:                                                         
+      1052 +    image: postgres:15-alpine                                       
+      1053 +    container_name: threeapps-postgres                              
+      1054 +    environment:                                                    
+      1055 +      POSTGRES_USER: threeapps                                      
+      1056 +      POSTGRES_PASSWORD: ${DB_PASSWORD:-devpassword}                
+      1057 +      POSTGRES_DB: threeapps                                        
+      1058 +    ports:                                                          
+      1059 +      - "5432:5432"                                                 
+      1060 +    volumes:                                                        
+      1061 +      - postgres_data:/var/lib/postgresql/data                      
+      1062 +    healthcheck:                                                    
+      1063 +      test: ["CMD-SHELL", "pg_isready -U threeapps"]                
+      1064 +      interval: 10s                                                 
+      1065 +      timeout: 5s                                                   
+      1066 +      retries: 5                                                    
+      1067 +                                                                    
+      1068 +  redis:                                                            
+      1069 +    image: redis:7-alpine                                           
+      1070 +    container_name: threeapps-redis                                 
+      1071 +    ports:                                                          
+      1072 +      - "6379:6379"                                                 
+      1073 +    volumes:                                                        
+      1074 +      - redis_data:/data                                            
+      1075 +    healthcheck:                                                    
+      1076 +      test: ["CMD", "redis-cli", "ping"]                            
+      1077 +      interval: 10s                                                 
+      1078 +      timeout: 5s                                                   
+      1079 +      retries: 5                                                    
+      1080 +                                                                    
+      1081 +  backend:                                                          
+      1082 +    build:                                                          
+      1083 +      context: ./backend                                            
+      1084 +      dockerfile: Dockerfile                                        
+      1085 +    container_name: threeapps-backend                               
+      1086 +    environment:                                                    
+      1087 +      DB_HOST: postgres                                             
+      1088 +      DB_PORT: 5432                                                 
+      1089 +      DB_NAME: threeapps                                            
+      1090 +      DB_USER: threeapps                                            
+      1091 +      DB_PASSWORD: ${DB_PASSWORD:-devpassword}                      
+      1092 +      REDIS_HOST: redis                                             
+      1093 +      REDIS_PORT: 6379                                              
+      1094 +      PERPLEXITY_API_KEY: ${PERPLEXITY_API_KEY}                     
+      1095 +      GEMINI_API_KEY: ${GEMINI_API_KEY}                             
+      1096 +      JWT_SECRET: ${JWT_SECRET:-devsecret}                          
+      1097 +    ports:                                                          
+      1098 +      - "8080:8080"                                                 
+      1099 +    depends_on:                                                     
+      1100 +      postgres:                                                     
+      1101 +        condition: service_healthy                                  
+      1102 +      redis:                                                        
+      1103 +        condition: service_healthy                                  
+      1104 +                                                                    
+      1105 +volumes:                                                            
+      1106 +  postgres_data:                                                    
+      1107 +  redis_data:                                                       
+      1108 +```                                                                 
+      1109 +                                                                    
+      1110  ---                                                                 
+      1111                                                                      
+       142 -## App 2: Get-my-groceries                                          
+      1112 +## App 1: Get-my-stuff - Complete Feature Specification             
+      1113                                                                      
+      1114 +### Data Sources                                                    
+      1115 +| Source | Method | API Available | Rate Limits |                   
+      1116 +|--------|--------|---------------|-------------|                   
+      1117 +| willhaben.at | Scraping | No public API | ~100 req/min |          
+      1118 +| amazon.at/de | Amazon PA-API | Yes (paid) | 8,640/day |           
+      1119 +| geizhals.at | Scraping | No public API | ~60 req/min |            
+      1120 +| idealo.at | Scraping/API | Partner API | Varies |                 
+      1121 +| refurbed.at/de | Scraping | No public API | ~60 req/min |         
+      1122 +| ebay.at | eBay Browse API | Yes (free tier) | 5,000/day |         
+      1123 +                                                                    
+      1124 +### AI Features (Perplexity + Gemini)                               
+      1125 +1. **Natural Language Search**: "Find me a MacBook Pro under        
+           +€800 in good condition"                                             
+      1126 +2. **Smart Matching**: Filters out accessories, finds exact p       
+           +roducts                                                             
+      1127 +3. **Price Prediction**: Historical analysis to predict futur       
+           +e prices                                                            
+      1128 +4. **Conversational Agent**: Full chat interface for complex        
+           +queries                                                             
+      1129 +5. **Deal Alerts**: Push notifications for price drops              
+      1130 +                                                                    
+      1131 +### Screens                                                         
+      1132 +1. **Home**: Search bar, recent searches, watchlist updates         
+      1133 +2. **Search Results**: Unified list from all sources, filters       
+           +, sorting                                                           
+      1134 +3. **Product Detail**: Price history chart, predictions, simi       
+           +lar items                                                           
+      1135 +4. **Chat**: AI conversation interface with product suggestio       
+           +ns                                                                  
+      1136 +5. **Watchlist**: Tracked items with price alerts                   
+      1137 +6. **Settings**: Notification preferences, source selection         
+      1138 +                                                                    
+      1139 +---                                                                 
+      1140 +                                                                    
+      1141 +## App 2: Get-my-groceries - Complete Feature Specification         
+      1142 +                                                                    
+      1143  ### Data Sources (Austrian Grocers)                                 
+       145 -| Store | Method |                                                  
+       146 -|-------|--------|                                                  
+       147 -| Billa/Billa Plus | API/Scraping |                                 
+       148 -| Spar/Interspar | API/Scraping |                                   
+       149 -| Hofer (Aldi) | Scraping |                                         
+       150 -| Lidl | Scraping |                                                 
+       151 -| Penny | Scraping |                                                
+       152 -| Unimarkt | Scraping |                                             
+       153 -| MPreis | Scraping |                                               
+      1144 +| Store | Method | Update Frequency |                               
+      1145 +|-------|--------|------------------|                               
+      1146 +| Billa/Billa Plus | API/Scraping | Daily |                         
+      1147 +| Spar/Interspar | API/Scraping | Daily |                           
+      1148 +| Hofer (Aldi) | Scraping | Weekly |                                
+      1149 +| Lidl | Scraping | Weekly |                                        
+      1150 +| Penny | Scraping | Weekly |                                       
+      1151 +| Unimarkt | Scraping | Daily |                                     
+      1152 +| MPreis | Scraping | Daily |                                       
+      1153                                                                      
+      1154  ### Core Features                                                   
+       156 -1. **Product Search**: "Kartoffeln" → all potato products           
+      1155 +1. **Product Search**: "Kartoffeln" → all potato products fro       
+           +m all stores                                                        
+      1156  2. **Unit Price Calculator**: Price per kg, per liter, per pi       
+            ece                                                                 
+       158 -3. **Smart Filters**: Weight range, organic, brand, store           
+       159 -4. **Price Comparison**: Side-by-side comparison                    
+       160 -5. **Shopping List**: Track items, find best store for entire       
+           - list                                                               
+      1157 +3. **Smart Filters**: Weight range (<5kg), organic only, spec       
+           +ific brands                                                         
+      1158 +4. **Price Comparison**: Side-by-side store comparison              
+      1159 +5. **Shopping List**: Aggregate list, optimize for single or        
+           +multiple stores                                                     
+      1160                                                                      
+       162 -### Key Screens                                                     
+       163 -- Home (categories + search)                                        
+       164 -- Search Results (sortable by unit price)                           
+       165 -- Product Comparison                                                
+       166 -- Shopping List                                                     
+       167 -- Store Locator                                                     
+       168 -- Settings                                                          
+      1161 +### Screens                                                         
+      1162 +1. **Home**: Categories grid, search, current deals                 
+      1163 +2. **Search Results**: Sortable by unit price, distance, stor       
+           +e                                                                   
+      1164 +3. **Product Comparison**: Side-by-side view                        
+      1165 +4. **Shopping List**: Editable list with total, store optimiz       
+           +ation                                                               
+      1166 +5. **Store Locator**: Nearby stores with prices                     
+      1167 +6. **Settings**: Preferred stores, dietary preferences              
+      1168                                                                      
+      1169  ---                                                                 
+      1170                                                                      
+       172 -## App 3: Open-now                                                  
+      1171 +## App 3: Open-now - Complete Feature Specification                 
+      1172                                                                      
+      1173  ### Data Sources                                                    
+       175 -1. **Google Places API** - Business hours, location                 
+       176 -2. **Apple MapKit** - Additional data on iOS                        
+       177 -3. **Store Websites** - Direct scraping for accuracy                
+       178 -4. **OpenStreetMap** - Backup/verification                          
+      1174 +| Source | Use Case |                                               
+      1175 +|--------|----------|                                               
+      1176 +| Google Places API | Primary business hours, location |            
+      1177 +| Apple MapKit | iOS-specific enhancements |                        
+      1178 +| Store Websites | Direct scraping for accuracy |                   
+      1179 +| OpenStreetMap | Backup/verification |                             
+      1180                                                                      
+      1181  ### Categories                                                      
+       181 -- Groceries (Supermärkte)                                           
+       182 -- Hardware Stores (Baumärkte)                                       
+      1182 +- Supermärkte (Groceries)                                           
+      1183 +- Baumärkte (Hardware)                                              
+      1184  - Fast Food                                                         
+       184 -- Tobacco Stores (Trafiken)                                         
+       185 -- Pharmacies (Apotheken)                                            
+       186 -- Gas Stations                                                      
+      1185 +- Trafiken (Tobacco)                                                
+      1186 +- Apotheken (Pharmacies)                                            
+      1187 +- Tankstellen (Gas Stations)                                        
+      1188  - Restaurants                                                       
+       188 -- Cafes                                                             
+      1189 +- Cafés                                                             
+      1190                                                                      
+      1191  ### Features                                                        
+       191 -1. **Real-time Status**: Open/Closed/Closing Soon                   
+       192 -2. **Map View**: Visual representation                              
+       193 -3. **List View**: Sortable by distance                              
+       194 -4. **Filters**: Category, distance, rating                          
+       195 -5. **Favorites**: Quick access to frequent places                   
+       196 -6. **Special Hours**: Holidays, Sunday openings                     
+      1192 +1. **Real-time Status**: Open/Closed/Closing Soon (within 30        
+           +min)                                                                
+      1193 +2. **Map View**: Pins colored by status                             
+      1194 +3. **List View**: Sortable by distance, closing time                
+      1195 +4. **Filters**: Category, distance radius, rating                   
+      1196 +5. **Favorites**: Quick access                                      
+      1197 +6. **Special Hours**: Holiday schedules, Sunday openings            
+      1198                                                                      
+       198 -### Key Screens                                                     
+       199 -- Map View (default)                                                
+       200 -- List View                                                         
+       201 -- Store Detail                                                      
+       202 -- Filters                                                           
+       203 -- Favorites                                                         
+       204 -- Settings                                                          
+      1199 +### Screens                                                         
+      1200 +1. **Map View**: Default, shows all nearby businesses               
+      1201 +2. **List View**: Alternative scrollable list                       
+      1202 +3. **Store Detail**: Hours, contact, directions                     
+      1203 +4. **Filters**: Category and radius selection                       
+      1204 +5. **Favorites**: Saved locations                                   
+      1205 +6. **Settings**: Default view, notification preferences             
+      1206                                                                      
+      1207  ---                                                                 
+      1208                                                                      
+       208 -## Build Priority                                                   
+       209 -1. **Get-my-stuff** (First) - Most complex, validates archite       
+           -cture                                                               
+       210 -2. **Get-my-groceries** (Second) - Reuses patterns from app 1       
+       211 -3. **Open-now** (Third) - Simpler, uses standard APIs               
+      1209 +## Implementation Phases (Detailed)                                 
+      1210                                                                      
+       213 ----                                                                 
+      1211 +### Phase 1: Foundation (~Files: 25)                                
+      1212 +- [x] Project structure and Gradle configuration                    
+      1213 +- [ ] Backend skeleton with Ktor                                    
+      1214 +- [ ] Database setup (PostgreSQL + migrations)                      
+      1215 +- [ ] Redis caching layer                                           
+      1216 +- [ ] Shared KMP module with data models                            
+      1217 +- [ ] Network client configuration                                  
+      1218 +- [ ] Basic authentication (JWT)                                    
+      1219                                                                      
+       215 -## Implementation Phases                                            
+      1220 +### Phase 2: Get-my-stuff MVP (~Files: 40)                          
+      1221 +- [ ] Willhaben scraper                                             
+      1222 +- [ ] Geizhals scraper                                              
+      1223 +- [ ] Amazon API integration                                        
+      1224 +- [ ] Search aggregation service                                    
+      1225 +- [ ] Android app with basic UI                                     
+      1226 +- [ ] iOS app configuration                                         
+      1227 +- [ ] Desktop app configuration                                     
+      1228                                                                      
+       217 -### Phase 1: Foundation (Backend + Shared Module)                   
+       218 -- [ ] Set up Kotlin Multiplatform project structure                 
+       219 -- [ ] Implement Ktor backend with basic routing                     
+       220 -- [ ] Set up PostgreSQL + Redis                                     
+       221 -- [ ] Create shared data models                                     
+       222 -- [ ] Implement network layer (Ktor Client)                         
+       223 -- [ ] Basic authentication system                                   
+      1229 +### Phase 3: AI Integration (~Files: 15)                            
+      1230 +- [ ] Perplexity client                                             
+      1231 +- [ ] Gemini client (fallback)                                      
+      1232 +- [ ] Natural language query processor                              
+      1233 +- [ ] Chat interface                                                
+      1234 +- [ ] Price prediction model                                        
+      1235                                                                      
+       225 -### Phase 2: Get-my-stuff MVP                                       
+       226 -- [ ] Implement scrapers for willhaben.at, geizhals.at              
+       227 -- [ ] Integrate Amazon API                                          
+       228 -- [ ] Basic search functionality                                    
+       229 -- [ ] Android app with Compose UI                                   
+       230 -- [ ] iOS app deployment                                            
+       231 -- [ ] Desktop builds (Win/Mac/Linux)                                
+       232 -                                                                    
+       233 -### Phase 3: AI Integration                                         
+       234 -- [ ] Integrate Perplexity API (primary) + Gemini (fallback)        
+       235 -- [ ] Natural language query processing                             
+       236 -- [ ] Conversational agent interface                                
+       237 -- [ ] Price prediction model (basic)                                
+       238 -                                                                    
+       239 -### Phase 4: Get-my-groceries                                       
+       240 -- [ ] Implement grocery store scrapers                              
+       241 -- [ ] Unit price calculation logic                                  
+      1236 +### Phase 4: Get-my-groceries (~Files: 35)                          
+      1237 +- [ ] Billa scraper                                                 
+      1238 +- [ ] Spar scraper                                                  
+      1239 +- [ ] Hofer scraper                                                 
+      1240 +- [ ] Lidl scraper                                                  
+      1241 +- [ ] Unit price calculation                                        
+      1242  - [ ] Shopping list feature                                         
+       243 -- [ ] App UI for all platforms                                      
+      1243 +- [ ] App UI                                                        
+      1244                                                                      
+       245 -### Phase 5: Open-now                                               
+       246 -- [ ] Google Places API integration                                 
+       247 -- [ ] Location services (platform-specific)                         
+       248 -- [ ] Map integration (Google Maps/Apple Maps)                      
+      1245 +### Phase 5: Open-now (~Files: 30)                                  
+      1246 +- [ ] Google Places integration                                     
+      1247 +- [ ] Location services                                             
+      1248 +- [ ] Map component                                                 
+      1249  - [ ] Real-time status calculation                                  
+       250 -- [ ] App UI for all platforms                                      
+      1250 +- [ ] App UI                                                        
+      1251                                                                      
+       252 -### Phase 6: Polish & Launch                                        
+       253 -- [ ] Push notification system                                      
+      1252 +### Phase 6: Polish & Launch (~Files: 20)                           
+      1253 +- [ ] Push notifications (Firebase + APNs)                          
+      1254  - [ ] Price alerts                                                  
+      1255  - [ ] Performance optimization                                      
+       256 -- [ ] App Store / Play Store submission                             
+       257 -- [ ] Desktop distribution (DMG, MSI, DEB)                          
+      1256 +- [ ] App Store assets                                              
+      1257 +- [ ] Play Store assets                                             
+      1258 +- [ ] Desktop distributions                                         
+      1259                                                                      
+      1260  ---                                                                 
+      1261                                                                      
+       261 -## Technology Stack                                                 
+      1262 +## API Endpoints (Backend)                                          
+      1263                                                                      
+       263 -| Component | Technology |                                          
+       264 -|-----------|------------|                                          
+       265 -| Language | Kotlin 2.0+ |                                          
+       266 -| Backend Framework | Ktor 2.x |                                    
+       267 -| Database | PostgreSQL 15 |                                        
+       268 -| Cache | Redis |                                                   
+       269 -| Mobile/Desktop UI | Compose Multiplatform |                       
+       270 -| Network Client | Ktor Client |                                    
+       271 -| DI | Koin |                                                       
+       272 -| Async | Kotlin Coroutines + Flow |                                
+       273 -| Scraping | Ktor + Jsoup |                                         
+       274 -| AI/LLM | Perplexity API (primary) + Google Gemini (fallback       
+           -) |                                                                 
+       275 -| Maps | Google Maps SDK, Apple MapKit |                            
+       276 -| Auth | JWT + OAuth2 |                                             
+       277 -| Push | Firebase (Android), APNs (iOS) |                           
+      1264 +### Authentication                                                  
+      1265 +```                                                                 
+      1266 +POST /api/v1/auth/register                                          
+      1267 +POST /api/v1/auth/login                                             
+      1268 +POST /api/v1/auth/refresh                                           
+      1269 +```                                                                 
+      1270                                                                      
+      1271 +### Products (Get-my-stuff)                                         
+      1272 +```                                                                 
+      1273 +GET  /api/v1/products/search?q={query}&source={source}&maxPri       
+           +ce={price}                                                          
+      1274 +GET  /api/v1/products/{id}                                          
+      1275 +GET  /api/v1/products/{id}/history                                  
+      1276 +POST /api/v1/products/watchlist                                     
+      1277 +GET  /api/v1/products/watchlist                                     
+      1278 +DELETE /api/v1/products/watchlist/{id}                              
+      1279 +```                                                                 
+      1280 +                                                                    
+      1281 +### AI                                                              
+      1282 +```                                                                 
+      1283 +POST /api/v1/ai/chat                                                
+      1284 +POST /api/v1/ai/extract-intent                                      
+      1285 +GET  /api/v1/ai/price-prediction/{productId}                        
+      1286 +```                                                                 
+      1287 +                                                                    
+      1288 +### Groceries (Get-my-groceries)                                    
+      1289 +```                                                                 
+      1290 +GET  /api/v1/groceries/search?q={query}&store={store}&maxPric       
+           +ePerKg={price}                                                      
+      1291 +GET  /api/v1/groceries/{id}                                         
+      1292 +GET  /api/v1/groceries/categories                                   
+      1293 +POST /api/v1/groceries/shopping-list                                
+      1294 +GET  /api/v1/groceries/shopping-list                                
+      1295 +PUT  /api/v1/groceries/shopping-list                                
+      1296 +```                                                                 
+      1297 +                                                                    
+      1298 +### Locations (Open-now)                                            
+      1299 +```                                                                 
+      1300 +GET  /api/v1/locations/nearby?lat={lat}&lng={lng}&radius={met       
+           +ers}&category={cat}                                                 
+      1301 +GET  /api/v1/locations/{id}                                         
+      1302 +GET  /api/v1/locations/categories                                   
+      1303 +POST /api/v1/locations/favorites                                    
+      1304 +GET  /api/v1/locations/favorites                                    
+      1305 +```                                                                 
+      1306 +                                                                    
+      1307  ---                                                                 
+      1308                                                                      
+       281 -## Key Files to Create First                                        
+      1309 +## Required API Keys & Services                                     
+      1310                                                                      
+       283 -1. `settings.gradle.kts` - Multi-module project setup               
+       284 -2. `build.gradle.kts` - Root build config                           
+       285 -3. `gradle.properties` - Kotlin/Compose versions                    
+       286 -4. `backend/build.gradle.kts` - Backend dependencies                
+       287 -5. `shared/build.gradle.kts` - KMP configuration                    
+       288 -6. `backend/src/main/kotlin/Application.kt` - Server entry po       
+           -int                                                                 
+      1311 +| Service | Purpose | Cost |                                        
+      1312 +|---------|---------|------|                                        
+      1313 +| Perplexity API | AI primary | Pay per use |                       
+      1314 +| Google Gemini API | AI fallback | Free tier available |           
+      1315 +| Amazon PA-API | Product data | Free with Associates |             
+      1316 +| eBay Browse API | Product data | Free tier |                      
+      1317 +| Google Places API | Location data | $17/1000 requests |           
+      1318 +| Firebase | Push (Android) | Free tier |                           
+      1319 +| Apple Developer | iOS + APNs | $99/year |                         
+      1320                                                                      
+      1321  ---                                                                 
+      1322                                                                      
+      1323  ## Verification Plan                                                
+      1324                                                                      
+       294 -1. **Backend**: Run `./gradlew :backend:run`, test endpoints        
+           -with curl/Postman                                                   
+       295 -2. **Android**: Run on emulator via Android Studio                  
+       296 -3. **iOS**: Build with Xcode, run on simulator                      
+       297 -4. **Desktop**: Run `./gradlew :app-*:run` for each app             
+       298 -5. **Integration**: Full flow test - search → results → detai       
+           -l view                                                              
+       299 -6. **Scraping**: Verify data accuracy against source websites       
+      1325 +1. **Backend**:                                                     
+      1326 +   - `./gradlew :backend:run`                                       
+      1327 +   - Test with Postman/curl                                         
+      1328 +   - Verify scraping accuracy                                       
+      1329                                                                      
+      1330 +2. **Android**:                                                     
+      1331 +   - Run on emulator (API 34)                                       
+      1332 +   - Test search flow end-to-end                                    
+      1333 +                                                                    
+      1334 +3. **iOS**:                                                         
+      1335 +   - Build with Xcode                                               
+      1336 +   - Run on simulator (iPhone 15)                                   
+      1337 +                                                                    
+      1338 +4. **Desktop**:                                                     
+      1339 +   - `./gradlew :app-getmystuff:composeApp:run`                     
+      1340 +   - Test on macOS, Windows, Linux                                  
+      1341 +                                                                    
+      1342 +5. **Integration**:                                                 
+      1343 +   - Full flow: search → results → detail → watchlist               
+      1344 +   - AI chat: natural query → products                              
+      1345 +                                                                    
+      1346  ---                                                                 
+      1347                                                                      
+       303 -## Notes                                                            
+      1348 +## Notes & Considerations                                           
+      1349                                                                      
+       305 -- Web scraping may require rotation proxies to avoid blocking       
+       306 -- Amazon API requires seller account registration                   
+       307 -- Google Places API has usage limits (consider caching)             
+       308 -- Austrian grocery stores may have anti-bot measures                
+       309 -- Consider GDPR compliance for user data                            
+      1350 +- **Scraping**: May require proxy rotation for willhaben/geiz       
+           +hals                                                                
+      1351 +- **Amazon API**: Requires Amazon Associates account                
+      1352 +- **Rate Limiting**: Implement caching and request queuing          
+      1353 +- **GDPR**: User data storage must comply with EU regulations       
+      1354 +- **Austrian Market**: Consider German language support throu       
+           +ghout                                                               
+      1355 +- **Offline**: Online-only as per requirements, but cache rec       
+           +ent results                                                         
+      1356 +                                                                    
+      1357 +---                                                                 
+      1358 +                                                                    
+      1359 +**Status: Ready for implementation on your go.**                    
+                                                                                
+⏺ The complete implementation plan is ready at                                  
+  /Users/qwitch13/.claude/plans/eager-doodling-shamir.md.                       
+                                                                                
+  Summary                                                                       
+                                                                                
+  3 Cross-Platform Apps (Android, iOS, Windows, Mac, Debian):                   
+  App: Get-my-stuff                                                             
+  Purpose: AI product finder                                                    
+  Key Features: Search willhaben, Amazon, geizhals, idealo, refurbed, eBay with 
+    natural language chat                                                       
+  ────────────────────────────────────────                                      
+  App: Get-my-groceries                                                         
+  Purpose: Grocery price comparison                                             
+  Key Features: Search Austrian stores (Billa, Spar, Hofer, Lidl), unit price   
+    calculator, shopping lists                                                  
+  ────────────────────────────────────────                                      
+  App: Open-now                                                                 
+  Purpose: Business hours finder                                                
+  Key Features: Map/list of open businesses, category filters, favorites        
+  Tech Stack:                                                                   
+  - Kotlin Multiplatform + Compose Multiplatform                                
+  - Ktor backend with PostgreSQL + Redis                                        
+  - AI: Perplexity (primary) + Gemini (fallback)                                
+  - ~165 files across 6 implementation phases                                   
+                                                                                
+  Plan includes:                                                                
+  - Complete project structure (all directories and files)                      
+  - Full code examples for key files (14 detailed implementations)              
+  - API endpoint specifications                                                 
+  - Docker configuration                                                        
+  - Technology versions and dependencies                                        
+  - Verification steps                                                          
+                                                                                
+  Ready to begin implementation on your go.                                     
+                                                                                
+✻ Sautéed for 5m 34s                                                            
+                                                                                
+❯ /export log                                                                   
+  ⎿  Conversation exported to: log.txt                                          
+                                                                                
+❯ write plan in plan.md                                                         
+                                                                                
+⏺ Reading Plan(~/.claude/plans/eager-doodling-shamir.md)                        
+  ⎿  Read 1360 lines                                                            
+                                                                                
+⏺ Write(plan.md)                                                                
+  ⎿  Wrote 1360 lines to plan.md                                                
+      1 # 3 Apps Project - Complete Implementation Plan                         
+      2 ## Overview                                                             
+      3 Build 3 cross-platform apps (Android, iOS, Windows, Debian, Mac)        
+        using **Kotlin Multiplatform** with a **centralized backend**.          
+      4 ### Apps                                                                
+      5 1. **Get-my-stuff** - AI-powered product finder across Austrian/E       
+        U marketplaces                                                          
+      6 2. **Get-my-groceries** - Austrian grocery price comparison             
+      7 3. **Open-now** - Location-based business hours finder for Austri       
+        a                                                                       
+     … +1350 lines (ctrl+o to expand)                                           
+                                                                                
+⏺ Done. Plan written to /Users/qwitch13/IdeaProjects/3apps/plan.md. Ready for   
+  implementation when you give the go.                                          
+                                                                                
+✻ Sautéed for 2m 45s                                                            
+
